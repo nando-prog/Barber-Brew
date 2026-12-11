@@ -77,20 +77,20 @@
     box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
 }
 
-/* Tombol Bawaan (untuk tombol dinamis di admin.html & barber.html) */
+/* Tombol Bawaan (untuk tombol dinamis di index.html, admin.html & barber.html) */
 :where(.btn) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     border-radius: 0.75rem;
-    padding: 0.625rem 1.125rem;
+    padding: 0.6875rem 1.125rem;
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.25;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: all 0.15s ease;
+    transition: all 0.2s ease;
 }
 
 :where(.btn:disabled) {
@@ -98,18 +98,21 @@
     cursor: not-allowed;
 }
 
-:where(.btn-dark) {
+.btn-dark {
     background-color: #0c0a09;
     /* stone-950 */
     color: #ffffff;
 }
 
-:where(.btn-dark:hover:not(:disabled)) {
-    background-color: #292524;
-    /* stone-800 */
+.btn-dark:hover:not(:disabled) {
+    background-color: #fbbf24;
+    /* amber-400 */
+    color: #0c0a09;
+    /* stone-950 */
+    box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.35);
 }
 
-:where(.btn-gold) {
+.btn-gold {
     background-color: #fbbf24;
     /* amber-400 */
     color: #0c0a09;
@@ -117,18 +120,18 @@
     font-weight: 700;
 }
 
-:where(.btn-gold:hover:not(:disabled)) {
+.btn-gold:hover:not(:disabled) {
     background-color: #fcd34d;
     /* amber-300 */
 }
 
-:where(.btn-outline) {
+.btn-outline {
     background-color: transparent;
     border-color: rgba(255, 255, 255, 0.25);
     color: #ffffff;
 }
 
-:where(.btn-outline:hover:not(:disabled)) {
+.btn-outline:hover:not(:disabled) {
     border-color: #fbbf24;
     color: #fbbf24;
     background-color: rgba(255, 255, 255, 0.05);
