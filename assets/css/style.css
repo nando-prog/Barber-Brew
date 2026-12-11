@@ -1,0 +1,197 @@
+/* =========================================================
+   Barber & Brew — Companion Styles for Tailwind CSS
+   Menggunakan :where() agar tidak menimpa utilitas Tailwind
+   ========================================================= */
+
+/* Pastikan elemen dengan atribut hidden selalu tersembunyi */
+[hidden] {
+    display: none !important;
+}
+
+/* Tipografi & Aksen Brand */
+:where(.display) {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+:where(.brand) {
+    color: #d97706;
+    /* amber-600 */
+}
+
+/* Kartu / Panel (statis maupun dinamis dari app.js) */
+:where(.panel) {
+    background-color: #ffffff;
+    border: 1px solid #e7e5e4;
+    /* stone-200 */
+    border-radius: 1rem;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(12, 10, 9, 0.06);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:where(#home-services .panel:hover, #products .panel:hover) {
+    border-color: #fbbf24;
+    /* amber-400 */
+    box-shadow: 0 8px 20px -6px rgba(12, 10, 9, 0.1);
+}
+
+/* Input & Select (termasuk input jumlah di #products) */
+:where(.field) {
+    display: block;
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #d6d3d1;
+    /* stone-300 */
+    background-color: #fafaf9;
+    /* stone-50 */
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: #1c1917;
+    /* stone-900 */
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:where(.field:focus) {
+    outline: none;
+    border-color: #f59e0b;
+    /* amber-500 */
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+}
+
+/* Input angka kecil pada kartu menu cafe */
+:where(#products input[type="number"]) {
+    border-radius: 0.625rem;
+    border: 1px solid #d6d3d1;
+    background-color: #fafaf9;
+    padding: 0.375rem 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1c1917;
+}
+
+:where(#products input[type="number"]:focus) {
+    outline: none;
+    border-color: #f59e0b;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+}
+
+/* Tombol Bawaan (untuk tombol dinamis di admin.html & barber.html) */
+:where(.btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1.125rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+}
+
+:where(.btn:disabled) {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+:where(.btn-dark) {
+    background-color: #0c0a09;
+    /* stone-950 */
+    color: #ffffff;
+}
+
+:where(.btn-dark:hover:not(:disabled)) {
+    background-color: #292524;
+    /* stone-800 */
+}
+
+:where(.btn-gold) {
+    background-color: #fbbf24;
+    /* amber-400 */
+    color: #0c0a09;
+    /* stone-950 */
+    font-weight: 700;
+}
+
+:where(.btn-gold:hover:not(:disabled)) {
+    background-color: #fcd34d;
+    /* amber-300 */
+}
+
+:where(.btn-outline) {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+:where(.btn-outline:hover:not(:disabled)) {
+    border-color: #fbbf24;
+    color: #fbbf24;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Notifikasi / Alert (#auth-message, #customer-message, #barber-message, #admin-message) */
+:where(.notice) {
+    padding: 0.875rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid #fcd34d;
+    /* amber-300 */
+    background-color: #fffbeb;
+    /* amber-50 */
+    color: #78350f;
+    /* amber-900 */
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+:where(.notice.error, .notice.is-error, .notice[data-type="error"]) {
+    border-color: #fca5a5;
+    /* red-300 */
+    background-color: #fef2f2;
+    /* red-50 */
+    color: #991b1b;
+    /* red-800 */
+}
+
+:where(.notice.success, .notice.is-success, .notice[data-type="success"]) {
+    border-color: #6ee7b7;
+    /* emerald-300 */
+    background-color: #ecfdf5;
+    /* emerald-50 */
+    color: #065f46;
+    /* emerald-800 */
+}
+
+/* Status Badge untuk kartu pesanan/reservasi dinamis */
+:where(.badge) {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: #f5f5f4;
+    /* stone-100 */
+    color: #44403c;
+    /* stone-700 */
+}
+
+/* Tab kategori menu café */
+.menu-tab{border:1px solid #d6d3d1;background:#fff;color:#44403c;border-radius:999px;padding:.4rem .95rem;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .15s}
+.menu-tab:hover{border-color:#f59e0b}
+.menu-tab.active{background:#0c0a09;border-color:#0c0a09;color:#fbbf24}
+
+/* Ringkasan pesanan */
+.sum-row{display:flex;justify-content:space-between;gap:1rem;font-size:.875rem;padding:.4rem 0;border-bottom:1px dashed #d6d3d1}
+.sum-row small{color:#78716c;margin-left:.25rem}
+.sum-note{font-size:.8rem;color:#78716c;margin:.25rem 0}
+.sum-total{display:flex;justify-content:space-between;font-weight:700;padding-top:.6rem;margin-top:.3rem;border-top:2px solid #0c0a09}
+
+/* Tombol pembatalan */
+.btn-danger{background:#fff;color:#b91c1c;border:1px solid #fca5a5}
+.btn-danger:hover{background:#fef2f2;border-color:#f87171}
