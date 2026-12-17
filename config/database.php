@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-$host = '127.0.0.1';
+$host = 'sql107.infinityfree.com';
 // Port dicoba berurutan: 3307 (bawaan proyek ini), lalu 3306 (bawaan Laragon/XAMPP/MySQL).
 $ports = ['3307', '3306'];
 $db   = 'barber_brew';
