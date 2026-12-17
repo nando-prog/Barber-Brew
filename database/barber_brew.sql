@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Nov 17, 2026 at 10:28 AM
+-- Generation Time: Dec 17, 2026 at 09:42 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -94,7 +94,12 @@ CREATE TABLE `bookings` (
 --
 
 INSERT INTO `bookings` (`id`, `customer_id`, `barber_id`, `service_id`, `booking_date`, `start_time`, `end_time`, `service_price_snapshot`, `status`, `customer_note`, `created_at`) VALUES
-(1, 1, 1, 1, '2026-11-18', '10:00:00', '10:30:00', '50000.00', 'completed', 'Uji reservasi Barber & Brew', '2026-11-17 08:36:32');
+(1, 1, 1, 1, '2026-11-18', '10:00:00', '10:30:00', '50000.00', 'completed', 'Uji reservasi Barber & Brew', '2026-11-17 08:36:32'),
+(3, 5, 1, 1, '2026-11-23', '10:01:00', '10:31:00', '50000.00', 'completed', 'Cepak', '2026-11-21 12:23:52'),
+(4, 5, 1, 6, '2026-11-30', '10:10:00', '11:10:00', '100000.00', 'pending', 'Jangan sampai pendek kali bang, soalnya kalo terlalu pendek nanti jingkrak rambutnya.', '2026-11-24 09:59:39'),
+(5, 5, 1, 2, '2026-12-02', '10:05:00', '10:50:00', '85000.00', 'cancelled', 'Rapikan dikit bang', '2026-11-24 10:10:20'),
+(6, 5, 1, 6, '2026-12-15', '15:56:00', '16:56:00', '100000.00', 'pending', 'Tambah pijit bang', '2026-11-24 10:11:12'),
+(7, 5, 1, 1, '2026-11-25', '10:00:00', '10:30:00', '50000.00', 'in_progress', 'Atas panjang dikit bang', '2026-11-24 10:25:32');
 
 -- --------------------------------------------------------
 
@@ -113,7 +118,9 @@ CREATE TABLE `cafe_categories` (
 
 INSERT INTO `cafe_categories` (`id`, `name`) VALUES
 (1, 'Coffee'),
+(5, 'Food'),
 (2, 'Non Coffee'),
+(4, 'Pastry'),
 (3, 'Snack');
 
 -- --------------------------------------------------------
@@ -138,12 +145,26 @@ CREATE TABLE `cafe_products` (
 --
 
 INSERT INTO `cafe_products` (`id`, `category_id`, `name`, `description`, `price`, `stock`, `is_available`, `created_at`) VALUES
-(1, 1, 'Americano', 'Espresso dengan air.', '25000.00', 38, 1, '2026-11-15 07:32:04'),
-(2, 1, 'Cafe Latte', 'Espresso dengan steamed milk.', '30000.00', 40, 1, '2026-11-15 07:32:04'),
-(3, 1, 'Mocha', 'Kopi dan cokelat.', '32000.00', 30, 1, '2026-11-15 07:32:04'),
+(1, 1, 'Americano', 'Espresso dengan air.', '25000.00', 27, 1, '2026-11-15 07:32:04'),
+(2, 1, 'Cafe Latte', 'Espresso dengan steamed milk.', '30000.00', 39, 1, '2026-11-15 07:32:04'),
+(3, 1, 'Mocha', 'Kopi dan cokelat.', '32000.00', 29, 1, '2026-11-15 07:32:04'),
 (4, 2, 'Matcha Latte', 'Matcha dengan susu.', '30000.00', 25, 1, '2026-11-15 07:32:04'),
 (5, 2, 'Lemon Tea', 'Teh lemon segar.', '20000.00', 30, 1, '2026-11-15 07:32:04'),
-(6, 3, 'Butter Croissant', 'Pastry renyah.', '22000.00', 19, 1, '2026-11-15 07:32:04');
+(6, 3, 'Butter Croissant', 'Pastry renyah.', '22000.00', 19, 1, '2026-11-15 07:32:04'),
+(7, 1, 'Kopi Susu Gula Aren', NULL, '26000.00', 40, 1, '2026-11-24 10:03:59'),
+(8, 1, 'Caramel Macchiato', NULL, '34000.00', 30, 1, '2026-11-24 10:03:59'),
+(9, 1, 'Cappuccino', NULL, '28000.00', 35, 1, '2026-11-24 10:03:59'),
+(10, 2, 'Chocolate Signature', NULL, '28000.00', 30, 1, '2026-11-24 10:03:59'),
+(11, 2, 'Red Velvet Latte', NULL, '30000.00', 25, 1, '2026-11-24 10:03:59'),
+(12, 2, 'Lychee Tea', NULL, '22000.00', 30, 1, '2026-11-24 10:03:59'),
+(13, 4, 'Almond Croissant', NULL, '28000.00', 20, 1, '2026-11-24 10:03:59'),
+(14, 4, 'Pain au Chocolat', NULL, '26000.00', 20, 1, '2026-11-24 10:03:59'),
+(15, 4, 'Cinnamon Roll', NULL, '25000.00', 18, 1, '2026-11-24 10:03:59'),
+(16, 4, 'Cheese Danish', NULL, '27000.00', 15, 1, '2026-11-24 10:03:59'),
+(17, 5, 'Chicken Katsu Rice Bowl', NULL, '38000.00', 20, 1, '2026-11-24 10:03:59'),
+(18, 5, 'Beef Blackpepper Rice Bowl', NULL, '42000.00', 18, 1, '2026-11-24 10:03:59'),
+(19, 5, 'Spaghetti Carbonara', NULL, '36000.00', 15, 1, '2026-11-24 10:03:59'),
+(20, 5, 'French Fries & Sausage', NULL, '25000.00', 25, 1, '2026-11-24 10:03:59');
 
 -- --------------------------------------------------------
 
@@ -169,7 +190,12 @@ CREATE TABLE `orders` (
 
 INSERT INTO `orders` (`id`, `order_code`, `customer_id`, `booking_id`, `subtotal`, `total`, `status`, `payment_status`, `created_at`) VALUES
 (1, 'BB26111674E561', 1, NULL, '72000.00', '72000.00', 'paid', 'paid', '2026-11-16 14:30:09'),
-(2, 'BB2611170F5C2A', 1, 1, '50000.00', '50000.00', 'completed', 'paid', '2026-11-17 08:36:32');
+(2, 'BB2611170F5C2A', 1, 1, '50000.00', '50000.00', 'completed', 'paid', '2026-11-17 08:36:32'),
+(4, 'BB2611219E7D2C', 5, 3, '82000.00', '82000.00', 'completed', 'paid', '2026-11-21 12:23:52'),
+(5, 'BB26112476CCC4', 5, 4, '100000.00', '100000.00', 'awaiting_payment', 'pending', '2026-11-24 09:59:39'),
+(6, 'BB261124F4FB60', 5, 5, '659000.00', '659000.00', 'cancelled', 'failed', '2026-11-24 10:10:20'),
+(7, 'BB2611242E7318', 5, 6, '350000.00', '350000.00', 'awaiting_payment', 'pending', '2026-11-24 10:11:12'),
+(8, 'BB2611242B1D01', 5, 7, '105000.00', '105000.00', 'processing', 'paid', '2026-11-24 10:25:32');
 
 -- --------------------------------------------------------
 
@@ -196,7 +222,36 @@ CREATE TABLE `order_items` (
 INSERT INTO `order_items` (`id`, `order_id`, `item_type`, `service_id`, `product_id`, `item_name_snapshot`, `unit_price`, `quantity`, `line_total`) VALUES
 (1, 1, 'cafe_product', NULL, 1, 'Americano', '25000.00', 2, '50000.00'),
 (2, 1, 'cafe_product', NULL, 6, 'Butter Croissant', '22000.00', 1, '22000.00'),
-(3, 2, 'service', 1, NULL, 'Haircut Classic', '50000.00', 1, '50000.00');
+(3, 2, 'service', 1, NULL, 'Haircut Classic', '50000.00', 1, '50000.00'),
+(5, 4, 'service', 1, NULL, 'Haircut Classic', '50000.00', 1, '50000.00'),
+(6, 4, 'cafe_product', NULL, 3, 'Mocha', '32000.00', 1, '32000.00'),
+(7, 5, 'service', 6, NULL, 'Premium Package', '100000.00', 1, '100000.00'),
+(8, 6, 'service', 2, NULL, 'Haircut + Shave', '85000.00', 1, '85000.00'),
+(9, 6, 'cafe_product', NULL, 1, 'Americano', '25000.00', 1, '25000.00'),
+(10, 6, 'cafe_product', NULL, 2, 'Cafe Latte', '30000.00', 1, '30000.00'),
+(11, 6, 'cafe_product', NULL, 3, 'Mocha', '32000.00', 1, '32000.00'),
+(12, 6, 'cafe_product', NULL, 4, 'Matcha Latte', '30000.00', 1, '30000.00'),
+(13, 6, 'cafe_product', NULL, 5, 'Lemon Tea', '20000.00', 1, '20000.00'),
+(14, 6, 'cafe_product', NULL, 6, 'Butter Croissant', '22000.00', 1, '22000.00'),
+(15, 6, 'cafe_product', NULL, 7, 'Kopi Susu Gula Aren', '26000.00', 1, '26000.00'),
+(16, 6, 'cafe_product', NULL, 8, 'Caramel Macchiato', '34000.00', 1, '34000.00'),
+(17, 6, 'cafe_product', NULL, 9, 'Cappuccino', '28000.00', 1, '28000.00'),
+(18, 6, 'cafe_product', NULL, 10, 'Chocolate Signature', '28000.00', 1, '28000.00'),
+(19, 6, 'cafe_product', NULL, 11, 'Red Velvet Latte', '30000.00', 1, '30000.00'),
+(20, 6, 'cafe_product', NULL, 12, 'Lychee Tea', '22000.00', 1, '22000.00'),
+(21, 6, 'cafe_product', NULL, 13, 'Almond Croissant', '28000.00', 1, '28000.00'),
+(22, 6, 'cafe_product', NULL, 14, 'Pain au Chocolat', '26000.00', 1, '26000.00'),
+(23, 6, 'cafe_product', NULL, 15, 'Cinnamon Roll', '25000.00', 1, '25000.00'),
+(24, 6, 'cafe_product', NULL, 16, 'Cheese Danish', '27000.00', 1, '27000.00'),
+(25, 6, 'cafe_product', NULL, 17, 'Chicken Katsu Rice Bowl', '38000.00', 1, '38000.00'),
+(26, 6, 'cafe_product', NULL, 18, 'Beef Blackpepper Rice Bowl', '42000.00', 1, '42000.00'),
+(27, 6, 'cafe_product', NULL, 19, 'Spaghetti Carbonara', '36000.00', 1, '36000.00'),
+(28, 6, 'cafe_product', NULL, 20, 'French Fries & Sausage', '25000.00', 1, '25000.00'),
+(29, 7, 'service', 6, NULL, 'Premium Package', '100000.00', 1, '100000.00'),
+(30, 7, 'cafe_product', NULL, 1, 'Americano', '25000.00', 10, '250000.00'),
+(31, 8, 'service', 1, NULL, 'Haircut Classic', '50000.00', 1, '50000.00'),
+(32, 8, 'cafe_product', NULL, 1, 'Americano', '25000.00', 1, '25000.00'),
+(33, 8, 'cafe_product', NULL, 2, 'Cafe Latte', '30000.00', 1, '30000.00');
 
 -- --------------------------------------------------------
 
@@ -221,7 +276,12 @@ CREATE TABLE `payments` (
 
 INSERT INTO `payments` (`id`, `order_id`, `method`, `amount`, `status`, `reference_code`, `paid_at`, `created_at`) VALUES
 (1, 1, 'cash', '72000.00', 'paid', NULL, '2026-11-16 21:32:16', '2026-11-16 14:30:09'),
-(2, 2, 'cash', '50000.00', 'paid', NULL, '2026-11-17 15:38:11', '2026-11-17 08:36:32');
+(2, 2, 'cash', '50000.00', 'paid', NULL, '2026-11-17 15:38:11', '2026-11-17 08:36:32'),
+(4, 4, 'cash', '82000.00', 'paid', NULL, '2026-11-23 01:10:03', '2026-11-21 12:23:52'),
+(5, 5, 'cash', '100000.00', 'pending', NULL, NULL, '2026-11-24 09:59:39'),
+(6, 6, 'cash', '659000.00', 'failed', NULL, NULL, '2026-11-24 10:10:20'),
+(7, 7, 'cash', '350000.00', 'pending', NULL, NULL, '2026-11-24 10:11:12'),
+(8, 8, 'cash', '105000.00', 'paid', NULL, '2026-11-24 17:31:49', '2026-11-24 10:25:32');
 
 -- --------------------------------------------------------
 
@@ -274,9 +334,10 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `phone`, `password_hash`, `role`, `is_active`, `created_at`, `updated_at`) VALUES
-(1, 'Customer Demo', 'customer@barberbrew.test', '081300000001', '$2y$10$18qVMm.8v8fcpyFoSW7/j.aVRmD5UN3aqxKHDBGjlC/Oak7eHTqh.', 'customer', 1, '2026-11-16 13:42:56', '2026-11-16 13:42:56'),
-(2, 'Barber Demo', 'barber@barberbrew.test', '081300000002', '$2y$10$0CbtSKHoQhtOz1gR9Zzx8Otp5wLX1ws95cjPVn60x/nKNLGZOhUgC', 'barber', 1, '2026-11-16 14:02:51', '2026-11-16 14:02:51'),
-(3, 'Admin Demo', 'admin@barberbrew.test', '081300000003', '$2y$10$cItsisT7N8xTq2iKpo2Lo.MD0h0S71bLdX3vzgG3ZXYoEkER7RaRm', 'admin', 1, '2026-11-16 14:10:05', '2026-11-16 14:10:05');
+(1, 'Fernando Test', 'fernando.test@example.com', '081234567890', '$2y$10$PzB3lWH5WTR4hWnhaykS4O.CBDbD/gOg92lwrUT.o0QBWEl6MefAW', 'customer', 1, '2026-11-16 13:42:56', '2026-11-16 13:42:56'),
+(2, 'Barber Test', 'barber.test@example.com', '081234567891', '$2y$10$Mt42iI3DjwZam4bomUhmO.aoOQTXD.dErYaS68yjQoyey1AbWHNty', 'barber', 1, '2026-11-16 14:02:51', '2026-11-16 14:02:51'),
+(3, 'Admin Test', 'admin.test@example.com', '081234567892', '$2y$10$Zly2rRugRFz6uw7sqvArF.Tm1svqJHSffKGtuxFCfAK3SS4p4X7XS', 'admin', 1, '2026-11-16 14:10:05', '2026-11-16 14:10:05'),
+(5, 'Fernan', 'fernanlutfhi@gmail.com', '07896754564', '$2y$10$oG8Y4CiymElDBnV948x0uu1.G1ZkiTgkgxSo35LOLJha/iVuRAko2', 'customer', 1, '2026-11-21 12:22:57', '2026-11-21 12:22:57');
 
 --
 -- Indexes for dumped tables
@@ -377,25 +438,25 @@ ALTER TABLE `barber_working_hours`
 -- AUTO_INCREMENT for table `bookings`
 --
 ALTER TABLE `bookings`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `cafe_categories`
 --
 ALTER TABLE `cafe_categories`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `cafe_products`
 --
 ALTER TABLE `cafe_products`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `order_items`
@@ -407,7 +468,7 @@ ALTER TABLE `order_items`
 -- AUTO_INCREMENT for table `payments`
 --
 ALTER TABLE `payments`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `services`
@@ -419,7 +480,7 @@ ALTER TABLE `services`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Constraints for dumped tables
